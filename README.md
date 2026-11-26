@@ -1,8 +1,8 @@
 # @neurobitcorp/libxn-chatbot-embed
 
-Intégrer le **chat public d'un dossier Damba** (un assistant ancré dans la mémoire, les formulaires et les documents d'un dossier, ouvert aux visiteurs sans compte) dans n'importe quelle application.
+Embed the **public chat of a Damba dossier** (an assistant grounded in the dossier's memory, forms and documents, open to visitors without an account) in any application.
 
-Le chat vit dans un **cadre isolé** : la conversation du visiteur (nom, courriel, questions) n'est lisible par aucun script du site hôte. Le site apprend seulement qu'un message est parti (`message`) ou qu'un formulaire a été rempli (`form-submitted`), jamais leur contenu.
+The chat lives in an **isolated frame**: the visitor's conversation (name, email, questions) cannot be read by any script of the host site. The site only learns that a message was sent (`message`) or that a form was filled in (`form-submitted`), never their content.
 
 ## Quick start: the chat on your site in 5 minutes
 
@@ -40,37 +40,41 @@ Le chat vit dans un **cadre isolé** : la conversation du visiteur (nom, courrie
 
 If nothing shows up: check that the dossier is really **public**, that the slug is exact (an invalid slug yields an empty address, never another dossier's page) and that `origin` is reachable from the page.
 
-## Script autonome (aucune dépendance)
+## Standalone script (no dependency)
 
 ```html
-<script src="https://VOTRE-DAMBA/valet.js" data-dossier="clinique" async></script>
+<script src="https://YOUR-DAMBA/valet.js" data-dossier="clinic" async></script>
 ```
 
-Options : `data-mode="bubble"` (bouton flottant en bas à droite qui ouvre le chat ; défaut = en ligne, à la place du script), `data-height="520"`, `data-max-height="720"`, `data-theme="dark"`, `data-accent="#0891b2"`, `data-title="Assistant"`, `data-label="Une question ?"` (bulle).
-Événements DOM republiés sur `window` : `damba:chatbot-ready`, `damba:chatbot-message`, `damba:chatbot-form-submitted`.
+Options: `data-mode="bubble"` (floating button at the bottom right that opens the chat; default = inline, in place of the script), `data-height="520"`, `data-max-height="720"`, `data-theme="dark"`, `data-accent="#0891b2"`, `data-title="Assistant"`, `data-label="A question?"` (bubble).
+DOM events re-published on `window`: `damba:chatbot-ready`, `damba:chatbot-message`, `damba:chatbot-form-submitted`.
 
-## Depuis une application (React, Angular, Vue, HTML)
+## From an application (React, Angular, Vue, HTML)
 
 ```ts
-import { mountDambaValet } from '@neurobitcorp/libxn-chatbot-embed';
+import { mountDambaChatbot } from '@neurobitcorp/libxn-chatbot-embed';
 
-const bot = mountDambaValet(document.getElementById('aide')!, { origin: 'https://VOTRE-DAMBA', slug: 'clinique', maxHeight: 720 });
-const off = bot.on('form-submitted', (m) => console.log('formulaire rempli :', m.form));
-// … plus tard
+const bot = mountDambaChatbot(document.getElementById('help')!, { origin: 'https://YOUR-DAMBA', slug: 'clinic', maxHeight: 720 });
+const off = bot.on('form-submitted', (m) => console.log('form filled:', m.form));
+// … later
 off(); bot.destroy();
 ```
 
-React : appeler `mountDambaValet` dans un `useEffect` et `destroy()` au nettoyage. Angular : dans `ngAfterViewInit` / `ngOnDestroy`.
+React: call `mountDambaChatbot` in a `useEffect` and `destroy()` on cleanup. Angular: in `ngAfterViewInit` / `ngOnDestroy`.
 
-## Sans script
+## Without a script
 
 ```html
-<iframe src="https://VOTRE-DAMBA/d/clinique?embed=1" style="width:100%;height:520px;border:0"></iframe>
+<iframe src="https://YOUR-DAMBA/d/clinic?embed=1" style="width:100%;height:520px;border:0"></iframe>
 ```
 
 ## API
 
-- `buildChatbotEmbedUrl({ origin, slug, theme?, accent?, parentOrigin? })` → URL du cadre (`''` si le slug est invalide).
-- `readChatbotMessage(data, slug)` → `{ type: 'ready' | 'height' | 'message' | 'form-submitted', … } | null` (vérifiez `event.origin` et `event.source` avant).
-- `mountDambaValet(container, options, window?)` (ancien nom `mountDambaChatbot`, toujours exporté) → `{ frame, on(event, fn), destroy() }`.
+- `buildChatbotEmbedUrl({ origin, slug, theme?, accent?, parentOrigin? })` → URL of the frame (`''` if the slug is invalid).
+- `readChatbotMessage(data, slug)` → `{ type: 'ready' | 'height' | 'message' | 'form-submitted', … } | null` (check `event.origin` and `event.source` first).
+- `mountDambaChatbot(container, options, window?)` (also exported under the older name `mountDambaValet`) → `{ frame, on(event, fn), destroy() }`.
 - `CHATBOT_DEFAULT_HEIGHT` = 480.
+
+## License
+
+MIT, NeuroBit Corp.
