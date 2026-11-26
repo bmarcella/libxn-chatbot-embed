@@ -4,41 +4,41 @@ Intégrer le **chat public d'un dossier Damba** (un assistant ancré dans la mé
 
 Le chat vit dans un **cadre isolé** : la conversation du visiteur (nom, courriel, questions) n'est lisible par aucun script du site hôte. Le site apprend seulement qu'un message est parti (`message`) ou qu'un formulaire a été rempli (`form-submitted`), jamais leur contenu.
 
-## Mini tutoriel : le chat sur votre site en 5 minutes
+## Quick start: the chat on your site in 5 minutes
 
-1. **Rendez un dossier public.** Dans Damba, ouvrez le dossier, page *Partage*, fiche *Dossier public* : activez-le et choisissez un **slug** (3 à 40 caractères : minuscules, chiffres, tirets), par exemple `clinique`. Le chat répond depuis la mémoire, les formulaires et les documents de ce dossier.
-2. **Relevez deux valeurs.** L'adresse de votre installation Damba (`origin`, par exemple `https://damba.io`) et le slug du dossier.
-3. **Posez le chat dans la page.** Le plus court, sans installation :
+1. **Make a dossier public.** In Damba, open the dossier, *Sharing* page, *Public dossier* card: turn it on and pick a **slug** (3 to 40 characters: lowercase letters, digits, hyphens), for example `clinic`. The chat answers from that dossier's memory, forms and documents.
+2. **Note two values.** The address of your Damba installation (`origin`, for example `https://damba.io`) and the dossier slug.
+3. **Put the chat in the page.** The shortest way, with no install:
 
    ```html
-   <div id="aide"></div>
-   <script src="https://damba.io/valet.js" data-dossier="clinique" async></script>
+   <div id="help"></div>
+   <script src="https://damba.io/valet.js" data-dossier="clinic" async></script>
    ```
 
-   Ou, depuis une application, après `npm install @neurobitcorp/libxn-chatbot-embed` :
+   Or, from an application, after `npm install @neurobitcorp/libxn-chatbot-embed`:
 
    ```ts
    import { mountDambaChatbot } from '@neurobitcorp/libxn-chatbot-embed';
 
-   const bot = mountDambaChatbot(document.getElementById('aide')!, {
+   const bot = mountDambaChatbot(document.getElementById('help')!, {
      origin: 'https://damba.io',
-     slug: 'clinique',
-     theme: 'light',        // ou 'dark'
-     accent: '#0891b2',     // facultatif
-     maxHeight: 720,        // le cadre grandit avec la conversation, puis défile
+     slug: 'clinic',
+     theme: 'light',        // or 'dark'
+     accent: '#0891b2',     // optional
+     maxHeight: 720,        // the frame grows with the conversation, then scrolls inside
    });
    ```
 
-4. **Écoutez ce qui se passe (facultatif).** Le site n'apprend jamais le contenu de la conversation, seulement l'événement :
+4. **Listen to what happens (optional).** Your site never learns the content of the conversation, only that something happened:
 
    ```ts
-   const off = bot.on('form-submitted', (m) => console.log('formulaire rempli :', m.form));
-   bot.on('message', (m) => console.log('réponse de niveau', m.tier));
+   const off = bot.on('form-submitted', (m) => console.log('form filled:', m.form));
+   bot.on('message', (m) => console.log('reply tier', m.tier));
    ```
 
-5. **Nettoyez à la fermeture.** `off(); bot.destroy();` (React : dans le retour du `useEffect` ; Angular : dans `ngOnDestroy`).
+5. **Clean up on close.** `off(); bot.destroy();` (React: in the `useEffect` cleanup; Angular: in `ngOnDestroy`).
 
-Si rien ne s'affiche : vérifiez que le dossier est bien **public**, que le slug est exact (un slug invalide donne une adresse vide, jamais une page d'un autre dossier) et que `origin` est joignable depuis la page.
+If nothing shows up: check that the dossier is really **public**, that the slug is exact (an invalid slug yields an empty address, never another dossier's page) and that `origin` is reachable from the page.
 
 ## Script autonome (aucune dépendance)
 
