@@ -1,4 +1,4 @@
-# @damba/libxn-chatbot-embed
+# @neurobitcorp/libxn-chatbot-embed
 
 Intégrer le **chat public d'un dossier Damba** (un assistant ancré dans la mémoire, les formulaires et les documents d'un dossier, ouvert aux visiteurs sans compte) dans n'importe quelle application.
 
@@ -16,7 +16,7 @@ Options : `data-mode="bubble"` (bouton flottant en bas à droite qui ouvre le ch
 ## Depuis une application (React, Angular, Vue, HTML)
 
 ```ts
-import { mountDambaValet } from '@damba/libxn-chatbot-embed';
+import { mountDambaValet } from '@neurobitcorp/libxn-chatbot-embed';
 
 const bot = mountDambaValet(document.getElementById('aide')!, { origin: 'https://VOTRE-DAMBA', slug: 'clinique', maxHeight: 720 });
 const off = bot.on('form-submitted', (m) => console.log('formulaire rempli :', m.form));
