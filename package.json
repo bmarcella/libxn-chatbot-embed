@@ -1,6 +1,6 @@
 {
   "name": "@neurobitcorp/libxn-chatbot-embed",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Intégrer le chat public d'un dossier Damba (assistant ancré dans la mémoire, les formulaires et les documents d'un dossier) dans n'importe quelle application : cadre isolé, hauteur qui suit, événements ready / message / form-submitted. Sans framework ; React et Angular l'appellent tel quel.",
   "type": "module",
   "license": "MIT",
