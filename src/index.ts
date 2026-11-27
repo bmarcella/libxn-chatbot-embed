@@ -26,6 +26,11 @@ export interface ChatbotEmbedOptions {
   accent?: string;
   /** Origine de la page hôte, pour que le cadre lui adresse ses messages précisément. */
   parentOrigin?: string;
+  /**
+   * Le cadre a une hauteur FIXE (panneau, tiroir, bulle) : la page le remplit, fil qui défile et saisie
+   * collée en bas. Sans lui, la page prend la hauteur de son contenu (cadre qui suit, mode en ligne).
+   */
+  fill?: boolean;
 }
 
 /** Un message envoyé par le cadre. Aucun ne transporte le contenu de la conversation. */
@@ -59,6 +64,7 @@ export function buildChatbotEmbedUrl(opts: ChatbotEmbedOptions): string {
   if (opts.parentOrigin) { ajouter('parentOrigin', opts.parentOrigin); }
   if (opts.theme === 'dark') { ajouter('theme', 'dark'); }
   if (opts.accent && HEX.test(opts.accent)) { ajouter('accent', opts.accent); }
+  if (opts.fill === true) { params.push('fill=1'); }
   return `${base}/d/${chemin}?${params.join('&')}`;
 }
 

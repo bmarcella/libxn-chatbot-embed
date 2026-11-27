@@ -12,6 +12,11 @@ describe('buildChatbotEmbedUrl', () => {
     const u = buildChatbotEmbedUrl({ ...base, theme: 'dark', accent: '#0891b2', parentOrigin: 'https://site.test' });
     expect(u).toContain('theme=dark'); expect(u).toContain('accent=%230891b2'); expect(u).toContain('parentOrigin=https%3A%2F%2Fsite.test');
   });
+  it('fill : cadre à hauteur fixe (panneau, bulle) → fill=1 ; absent ou faux → rien (ajout, rien ne change)', () => {
+    expect(buildChatbotEmbedUrl({ ...base, fill: true })).toBe('https://damba.io/d/clinique?embed=1&fill=1');
+    expect(buildChatbotEmbedUrl({ ...base, fill: false })).toBe('https://damba.io/d/clinique?embed=1');
+    expect(buildChatbotEmbedUrl(base)).not.toContain('fill');
+  });
   it('accent non hexadécimal écarté ; slug invalide → vide (jamais une page morte)', () => {
     expect(buildChatbotEmbedUrl({ ...base, accent: 'red' })).not.toContain('accent');
     expect(buildChatbotEmbedUrl({ ...base, slug: 'AB' })).toBe('');

@@ -90,6 +90,24 @@ describe('Banc généré — URL du cadre : options', () => {
   }
 });
 
+describe('Banc généré — URL du cadre : fill (hauteur fixe), ajouté sans rien déplacer', () => {
+  const fills: Array<boolean | undefined> = [undefined, false, true];
+  const comptes = [undefined, 'ha111111'];
+  const themes: Array<ChatbotEmbedOptions['theme']> = [undefined, 'dark'];
+  for (const fill of fills) {
+    for (const account of comptes) {
+      for (const theme of themes) {
+        it(`fill=${fill ?? '-'} compte=${account ?? '-'} theme=${theme ?? '-'}`, () => {
+          const u = buildChatbotEmbedUrl({ origin: 'https://damba.io', slug: 'clinique', account, theme, fill });
+          // Oracle : la même URL que sans l'option, plus `&fill=1` en DERNIER si et seulement si fill === true.
+          const sans = buildChatbotEmbedUrl({ origin: 'https://damba.io', slug: 'clinique', account, theme });
+          expect(u).toBe(fill === true ? `${sans}&fill=1` : sans);
+        });
+      }
+    }
+  }
+});
+
 // ── 2) Lecture des messages ───────────────────────────────────────────────────────────────────────
 
 describe('Banc généré — lecture des messages du cadre', () => {

@@ -1,4 +1,4 @@
-# @neurobitcorp/libxn-chatbot-embed
+# @damba/libxn-chatbot-embed
 
 Embed the **public chat of a Damba dossier** (an assistant grounded in the dossier's memory, forms and documents, open to visitors without an account) in any application.
 
@@ -15,18 +15,19 @@ The chat lives in an **isolated frame**: the visitor's conversation (name, email
    <script src="https://damba.io/valet.js" data-account="your-account-id" data-dossier="clinic" async></script>
    ```
 
-   Or, from an application, after `npm install @neurobitcorp/libxn-chatbot-embed`:
+   Or, from an application, after `npm install @damba/libxn-chatbot-embed`:
 
    ```ts
-   import { mountDambaChatbot } from '@neurobitcorp/libxn-chatbot-embed';
+   import { mountDambaChatbot } from '@damba/libxn-chatbot-embed';
 
    const bot = mountDambaChatbot(document.getElementById('help')!, {
      origin: 'https://damba.io',
      account: 'your-account-id',
      slug: 'clinic',
      theme: 'light',        // or 'dark'
-     accent: '#0891b2',     // optional
+     accent: '#7c3aed',     // optional, hexadecimal only
      maxHeight: 720,        // the frame grows with the conversation, then scrolls inside
+     // fill: true,         // only if YOU give the container a fixed height (drawer, panel)
    });
    ```
 
@@ -47,13 +48,31 @@ If nothing shows up: check that the dossier is really **public**, that the slug 
 <script src="https://YOUR-DAMBA/valet.js" data-account="your-account-id" data-dossier="clinic" async></script>
 ```
 
-Options: `data-account` (account id; without it, the older address `/d/<slug>` is used), `data-mode="bubble"` (floating button at the bottom right that opens the chat; default = inline, in place of the script), `data-height="520"`, `data-max-height="720"`, `data-theme="dark"`, `data-accent="#0891b2"`, `data-title="Assistant"`, `data-label="A question?"` (bubble).
+Options: `data-account` (account id; without it, the older address `/d/<slug>` is used), `data-mode="bubble"` (floating button at the bottom right that opens the chat; default = inline, in place of the script), `data-height="520"`, `data-max-height="720"` (in bubble mode: the panel height, 640 by default), `data-theme="dark"`, `data-accent`, `data-title="Assistant"`, `data-label="A question?"` (bubble).
+
+Bubble look (all optional):
+
+- `data-accent`: colors the bubble AND the chat (send button, visitor messages).
+- `data-button-color`: colors the bubble only (wins over `data-accent` for the bubble).
+- `data-button-text-color`: text and icon color of the bubble. Default: white or near black, whichever reads best on the bubble color (computed automatically).
+- `data-icon`: `chat`, `message`, `question`, `sparkle` or `none`. Built-in SVG icons only, no external image.
+- `data-label=""` (empty): a round bubble with the icon alone (the `chat` icon if none is chosen). Its accessible name then comes from `data-title`. A label with an icon shows the icon, then the text.
+
+Colors accept `#rgb`, `#rrggbb`, `rgb()` / `rgba()` and `hsl()` / `hsla()` (transparency is ignored). Any other value is ignored with a console warning and never copied into a style: the script runs on your site, so it only writes colors it has parsed and rewritten as `#rrggbb`. The frame receives the accent in that form too.
+
+```html
+<script src="https://www.damba.io/valet.js" data-account="your-account-id" data-dossier="clinic"
+        data-mode="bubble" data-label="" data-icon="question" data-title="Ask us"
+        data-accent="hsl(160, 100%, 24%)" async></script>
+```
+
+The panel opens with a short fade (none when the visitor asks the system to reduce motion), closes with Escape, and fits a 375 px screen. In bubble mode the frame has a fixed height and receives `fill=1`, so the message box stays at the bottom even before the first message.
 DOM events re-published on `window`: `damba:chatbot-ready`, `damba:chatbot-message`, `damba:chatbot-form-submitted`.
 
 ## From an application (React, Angular, Vue, HTML)
 
 ```ts
-import { mountDambaChatbot } from '@neurobitcorp/libxn-chatbot-embed';
+import { mountDambaChatbot } from '@damba/libxn-chatbot-embed';
 
 const bot = mountDambaChatbot(document.getElementById('help')!, { origin: 'https://YOUR-DAMBA', account: 'your-account-id', slug: 'clinic', maxHeight: 720 });
 const off = bot.on('form-submitted', (m) => console.log('form filled:', m.form));
@@ -71,7 +90,7 @@ React: call `mountDambaChatbot` in a `useEffect` and `destroy()` on cleanup. Ang
 
 ## API
 
-- `buildChatbotEmbedUrl({ origin, slug, account?, theme?, accent?, parentOrigin? })` → URL of the frame (`''` if the slug is invalid).
+- `buildChatbotEmbedUrl({ origin, slug, account?, theme?, accent?, parentOrigin?, fill? })` → URL of the frame (`''` if the slug is invalid). `theme: 'dark'` turns the chat dark; `accent` (`#rgb` or `#rrggbb`) recolors its actions, with a readable text color chosen automatically; `fill: true` (added in 0.1.2) tells the page that its frame has a fixed height, so it fills it and keeps the message box at the bottom.
 - `readChatbotMessage(data, slug)` → `{ type: 'ready' | 'height' | 'message' | 'form-submitted', … } | null` (check `event.origin` and `event.source` first).
 - `mountDambaChatbot(container, options, window?)` (also exported under the older name `mountDambaValet`) → `{ frame, on(event, fn), destroy() }`.
 - `CHATBOT_DEFAULT_HEIGHT` = 480.
